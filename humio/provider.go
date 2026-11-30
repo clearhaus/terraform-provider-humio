@@ -59,12 +59,13 @@ func Provider() *schema.Provider {
 			}), diagnostics
 		},
 		ResourcesMap: map[string]*schema.Resource{
-			"humio_alert":        resourceAlert(),
-			"humio_filter_alert": resourceFilterAlert(),
-			"humio_ingest_token": resourceIngestToken(),
-			"humio_action":       resourceAction(),
-			"humio_parser":       resourceParser(),
-			"humio_repository":   resourceRepository(),
+			"humio_alert":           resourceAlert(),
+			"humio_filter_alert":    resourceFilterAlert(),
+			"humio_aggregate_alert": resourceAggregateAlert(),
+			"humio_ingest_token":    resourceIngestToken(),
+			"humio_action":          resourceAction(),
+			"humio_parser":          resourceParser(),
+			"humio_repository":      resourceRepository(),
 		},
 		DataSourcesMap: map[string]*schema.Resource{
 			"humio_user": dataSourceUser(),
