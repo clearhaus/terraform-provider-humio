@@ -109,12 +109,10 @@ mutation UpdateParser(
 
 const deleteParserMutation = `
 mutation DeleteParser($RepositoryName: RepoOrViewName!, $ParserID: String!) {
-  deleteParser(input: {
+  deleteParserV2(input: {
     repositoryName: $RepositoryName
     id: $ParserID
-  }) {
-    __typename
-  }
+  })
 }
 `
 

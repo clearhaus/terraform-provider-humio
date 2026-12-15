@@ -85,8 +85,8 @@ mutation CreateAlert(
 `
 
 const deleteAlertMutation = `
-mutation DeleteAlert($SearchDomainName: String!, $AlertID: String!) {
-  deleteAlert(input: {
+mutation DeleteAlert($SearchDomainName: RepoOrViewName!, $AlertID: String!) {
+  deleteLegacyAlert(input: {
     viewName: $SearchDomainName
     id: $AlertID
   })
