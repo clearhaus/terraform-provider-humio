@@ -49,10 +49,10 @@ mutation AddIngestToken($RepositoryName: String!, $Name: String!, $Parser: Strin
 
 const assignParserMutation = `
 mutation AssignParser($RepositoryName: String!, $TokenName: String!, $ParserName: String!) {
-  assignParserToIngestToken(input: {
+  assignParserToIngestTokenV2(input: {
     repositoryName: $RepositoryName
     tokenName: $TokenName
-    parserName: $ParserName
+    parser: $ParserName
   }) {
     name
     token
@@ -65,15 +65,8 @@ mutation AssignParser($RepositoryName: String!, $TokenName: String!, $ParserName
 
 const unassignParserMutation = `
 mutation UnassignParser($RepositoryName: String!, $TokenName: String!) {
-  unassignParserFromIngestToken(input: {
-    repositoryName: $RepositoryName
-    tokenName: $TokenName
-  }) {
-    name
-    token
-    parser {
-      name
-    }
+  unassignIngestToken(repositoryName: $RepositoryName, tokenName: $TokenName) {
+    __typename
   }
 }
 `
@@ -110,7 +103,7 @@ type addIngestTokenResponse struct {
 	} `json:"addIngestTokenV3"`
 }
 
-// assignParserResponse represents the response from assign/unassign parser mutation
+// assignParserResponse represents the response from the assign parser mutation
 type assignParserResponse struct {
 	AssignParserToIngestToken *struct {
 		Name   string `json:"name"`
@@ -118,14 +111,7 @@ type assignParserResponse struct {
 		Parser *struct {
 			Name string `json:"name"`
 		} `json:"parser"`
-	} `json:"assignParserToIngestToken,omitempty"`
-	UnassignParserFromIngestToken *struct {
-		Name   string `json:"name"`
-		Token  string `json:"token"`
-		Parser *struct {
-			Name string `json:"name"`
-		} `json:"parser"`
-	} `json:"unassignParserFromIngestToken,omitempty"`
+	} `json:"assignParserToIngestTokenV2,omitempty"`
 }
 
 // List returns all ingest tokens for the given repository
@@ -210,17 +196,6 @@ func (t *IngestTokens) Update(repository, name, parser string) (*IngestToken, er
 		}, &resp)
 		if err != nil {
 			return nil, err
-		}
-		if resp.UnassignParserFromIngestToken != nil {
-			assignedParser := ""
-			if resp.UnassignParserFromIngestToken.Parser != nil {
-				assignedParser = resp.UnassignParserFromIngestToken.Parser.Name
-			}
-			return &IngestToken{
-				Name:           resp.UnassignParserFromIngestToken.Name,
-				Token:          resp.UnassignParserFromIngestToken.Token,
-				AssignedParser: assignedParser,
-			}, nil
 		}
 	} else {
 		err = t.client.Query(context.Background(), assignParserMutation, map[string]interface{}{
