@@ -173,8 +173,8 @@ query ListActions($SearchDomainName: String!) {
 `
 
 const deleteActionMutation = `
-mutation DeleteAction($SearchDomainName: String!, $ActionID: String!) {
-  deleteAction(input: {
+mutation DeleteAction($SearchDomainName: RepoOrViewName!, $ActionID: String!) {
+  deleteActionV2(input: {
     viewName: $SearchDomainName
     id: $ActionID
   })
