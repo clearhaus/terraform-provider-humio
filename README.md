@@ -127,3 +127,18 @@ It's recommended to configure the address directly in the Terraform provider and
 ### Supported resources and examples
 
 See [examples directory](examples/).
+
+`humio_alert` manages Humio's legacy alerts. Filter alerts and aggregate alerts
+are managed with `humio_filter_alert` and `humio_aggregate_alert`. These need a
+LogScale version with the `updateFilterAlertV2` and `updateAggregateAlertV2`
+GraphQL mutations; they were tested against LogScale 1.266.
+
+Unlike `humio_alert`, they are identified by their Humio ID, which stays the
+same when they are changed, so updates (renames included) happen in place.
+They are imported by that ID:
+
+```bash
+terraform import humio_filter_alert.example REPOSITORY+ID
+```
+
+Their `actions` take action IDs, such as `humio_action.example.action_id`.
